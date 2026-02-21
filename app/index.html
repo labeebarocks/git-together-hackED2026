@@ -1,8 +1,7 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'"
@@ -11,10 +10,24 @@
       http-equiv="X-Content-Security-Policy"
       content="default-src 'self'; script-src 'self'"
     />
-    <title>Hello from Electron renderer!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Buddy — Welcome</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <h1>Hello from Electron renderer!</h1>
-    <p>👋</p>
+
+  <body class="splash">
+    <main class="card">
+        <h1>Habit Watch</h1>
+        <p>Welcome Back <3</p>
+
+        <div class="button-row">
+            <button id="signup-btn" type="button">Sign up</button>
+            <button id="login-btn" type="button">Log in</button>
+        </div>
+
+        <div id="error" role="alert"></div>
+    </main>
+    
+    <script src="script.js"></script>
   </body>
 </html>

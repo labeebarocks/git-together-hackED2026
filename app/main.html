@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Buddy — Main</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="page">
+    <main class="card">
+      <h1 id="welcome-title">Welcome!</h1>
+      <p>What would you like to do today?</p>
+
+      <button id="enter-task-btn" type="button">Enter Task</button>
+
+      <!-- Optional: show what was saved -->
+      <div class="saved-preview" id="saved-preview" hidden>
+        <h2>Saved</h2>
+        <div><strong>Task:</strong> <span id="saved-task"></span></div>
+        <div><strong>Duration:</strong> <span id="saved-duration"></span> min</div>
+      </div>
+    </main>
+
+    <!-- Modal overlay -->
+    <div class="modal-overlay" id="modal-overlay" hidden>
+      <div class="modal">
+        <h2>Enter your task</h2>
+
+        <label for="task-input">Task</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="e.g. Finish math homework"
+          autocomplete="off"
+        />
+
+        <label for="duration-select">Duration</label>
+        <select id="duration-select">
+          <option value="25">25 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60">60 minutes</option>
+          <option value="custom">Custom…</option>
+        </select>
+
+        <div id="custom-duration-wrap" hidden>
+          <label for="custom-duration">Custom duration (minutes)</label>
+          <input id="custom-duration" type="number" min="1" step="1" placeholder="e.g. 35" />
+        </div>
+
+        <div id="modal-error" class="error" role="alert"></div>
+
+        <div class="modal-actions">
+          <button id="save-task-btn" type="button">Save</button>
+          <button id="cancel-task-btn" type="button" class="secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="mainpage.js"></script>
+  </body>
+</html>

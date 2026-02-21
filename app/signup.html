@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Buddy — Sign up</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="page">
+    <main class="card">
+      <h1>Create account</h1>
+      <p>Make a profile for your pet buddy.</p>
+
+      <form id="signup-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+        />
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          required
+        />
+
+        <button type="submit">Sign up</button>
+        <button id="back-btn" type="button" class="secondary">Return</button>
+
+        <div id="error" role="alert"></div>
+      </form>
+    </main>
+
+    <script src="signup.js"></script>
+  </body>
+</html>
