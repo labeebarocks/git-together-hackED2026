@@ -1,12 +1,23 @@
-const { app, BrowserWindow } = require('electron/main')
+const { app, BrowserWindow, powerMonitor } = require('electron/main')
 
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
-    height: 600
+    height: 600,
+
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false,
+    }
   })
 
   win.loadFile('index.html')
+
+  // Detect idle activity
+  setInterval(() => {
+    const idleTime = powerMonitor.getSystemIdleTime();  // In seconds
+    win.webContents.send('idle-time', idleTime);
+  }, 1000);
 }
 
 app.whenReady().then(() => {
